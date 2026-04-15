@@ -1,0 +1,403 @@
+* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #fff5f5 0%, #ffe0e0 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            color: #333;
+        }
+
+        center {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* Header Styling */
+        header {
+            background: linear-gradient(135deg, #c41e3a, #8b1538);
+            color: white;
+            padding: 40px;
+            border-radius: 20px 20px 0 0;
+            box-shadow: 0 8px 30px rgba(196, 30, 58, 0.3);
+            animation: fadeInDown 0.6s ease;
+        }
+
+        header h1 {
+            font-size: 2.8em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        header h2 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            opacity: 0.95;
+        }
+
+        header p {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #ffd700;
+            font-size: 1.1em;
+        }
+
+        header strong {
+            color: #ffd700;
+        }
+
+        /* Main Content */
+        main {
+            background: white;
+            padding: 0;
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 10px 40px rgba(196, 30, 58, 0.15);
+            animation: fadeInUp 0.8s ease;
+        }
+
+        form {
+            padding: 40px;
+        }
+
+        /* Section Styling */
+        section {
+            margin-bottom: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #ffffff, #fff5f5);
+            border-radius: 15px;
+            border-left: 5px solid #c41e3a;
+            box-shadow: 0 4px 15px rgba(196, 30, 58, 0.1);
+        }
+
+        section h3 {
+            color: #c41e3a;
+            font-size: 2em;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #ffe0e0;
+        }
+
+        section > p {
+            color: #555;
+            font-size: 1.1em;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        /* Form Elements */
+        div {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            color: #8b1538;
+            font-weight: 600;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+
+        input[type="number"],
+        input[type="text"] {
+            width: 48%;
+            padding: 15px;
+            border: 2px solid #ffe0e0;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            margin-right: 4%;
+        }
+
+        input[type="number"]:focus,
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #c41e3a;
+            box-shadow: 0 0 0 4px rgba(196, 30, 58, 0.1);
+            transform: translateY(-2px);
+        }
+
+        textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ffe0e0;
+            border-radius: 10px;
+            font-size: 1em;
+            font-family: inherit;
+            resize: vertical;
+            transition: all 0.3s ease;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #c41e3a;
+            box-shadow: 0 0 0 4px rgba(196, 30, 58, 0.1);
+        }
+
+        small {
+            display: block;
+            color: #777;
+            font-size: 0.9em;
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        /* Radio Button Styling */
+        input[type="radio"] {
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border: 3px solid #c41e3a;
+            border-radius: 50%;
+            margin-right: 8px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            vertical-align: middle;
+        }
+
+        input[type="radio"]:checked {
+            background: #c41e3a;
+            box-shadow: 0 0 0 4px rgba(196, 30, 58, 0.2);
+        }
+
+        input[type="radio"]:checked::after {
+            content: '';
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        label[for*="-no"],
+        label[for*="-yes"] {
+            display: inline;
+            margin-right: 30px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        /* Table Styling */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        th {
+            background: linear-gradient(135deg, #c41e3a, #8b1538);
+            color: white;
+            padding: 18px;
+            text-align: left;
+            font-size: 1.1em;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 18px;
+            border-bottom: 1px solid #ffe0e0;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover {
+            background: #fff5f5;
+        }
+
+        td:first-child {
+            font-weight: 500;
+            color: #555;
+        }
+
+        table input[type="radio"] {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Conditional Details Sections */
+        #substance-details,
+        #transfusion-details,
+        #travel-details {
+            margin-top: 20px;
+            padding: 20px;
+            background: #fff9f9;
+            border-radius: 10px;
+            border: 2px dashed #c41e3a;
+        }
+
+        /* Button Styling */
+        button[type="submit"] {
+            background: linear-gradient(135deg, #c41e3a, #8b1538);
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            font-size: 1.2em;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(196, 30, 58, 0.3);
+            margin: 10px 5px;
+            width: calc(100% - 10px);
+        }
+
+        button[type="submit"]:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(196, 30, 58, 0.4);
+            background: linear-gradient(135deg, #d42e4a, #9b1f48);
+        }
+
+        /* Secondary Buttons */
+        form:not(#medical-history-form) button {
+            background: linear-gradient(135deg, #6c757d, #495057);
+            padding: 15px 40px;
+            font-size: 1.1em;
+            width: calc(100% - 10px);
+            margin: 10px 5px;
+        }
+
+        form:not(#medical-history-form) button:hover {
+            background: linear-gradient(135deg, #5a6268, #343a40);
+        }
+
+        /* Skip Button */
+        form:last-of-type button {
+            background: linear-gradient(135deg, #17a2b8, #138496);
+        }
+
+        form:last-of-type button:hover {
+            background: linear-gradient(135deg, #138496, #0f6674);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #2c1810, #1a0f0a);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 30px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        footer p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+
+            header h2 {
+                font-size: 1.4em;
+            }
+
+            section {
+                padding: 20px;
+            }
+
+            section h3 {
+                font-size: 1.6em;
+            }
+
+            form {
+                padding: 25px;
+            }
+
+            input[type="number"],
+            input[type="text"] {
+                width: 100%;
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+
+            table {
+                font-size: 0.9em;
+            }
+
+            th, td {
+                padding: 12px 8px;
+            }
+
+            button[type="submit"],
+            form:not(#medical-history-form) button {
+                padding: 15px 30px;
+                font-size: 1em;
+            }
+        }
+
+        /* Visual Indicator for Critical Section */
+        header::before {
+            content: '⚕️';
+            font-size: 4em;
+            display: block;
+            text-align: center;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        /* Required Field Indicator */
+        section::after {
+            content: '';
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            width: 10px;
+            height: 10px;
+            background: #c41e3a;
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(196, 30, 58, 0.5);
+        }
+
+        section {
+            position: relative;
+        }

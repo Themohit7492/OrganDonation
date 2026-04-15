@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donor Listings</title>
+    <style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f7f7f7;
+    color: #333;
+}
+
+nav {
+    background: #8b0000;  
+    padding: 12px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav ul {
+    list-style-type: none;
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+nav ul li a:hover {
+    text-decoration: underline;
+}
+
+.main-content {
+    text-align: center;
+    padding: 30px;
+}
+
+.main-content h1 {
+    color: #8b0000;
+    font-size: 32px;
+    margin-bottom: 25px;
+}
+
+.donors-container {
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+}
+.donors-container {
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);  
+    gap: 20px; 
+}
+
+
+.donor-card {
+    background: white;
+    border: 2px solid #2ecc71;      
+    border-radius: 12px;
+    padding: 20px;
+    
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+    transition: transform 0.2s ease-in-out;
+}
+
+.donor-card:hover {
+    transform: scale(1.02);
+}
+
+.card-content h2,
+.card-content h3,
+.card-content h4 {
+    margin: 8px 0;
+}
+
+.info-badge {
+    background: #2ecc71;
+    color: white;
+    padding: 2px 6px;
+    border-radius: 5px;
+    margin-left: 5px;
+}
+
+.donation-types {
+    background: #f0fff4;   
+    border: 1.5px solid #2ecc71;
+    padding: 10px;
+    margin-top: 12px;
+    border-radius: 8px;
+    text-align: left;
+}
+
+.donation-types span {
+    display: inline-block;
+    background: #2ecc71;
+    color: white;
+    padding: 6px 10px;
+    border-radius: 10px;
+    margin: 5px 6px 0 0;
+}
+
+button {
+    margin-top: 20px;
+    background: #8b0000;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    font-size: 17px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #b30000;
+    transform: scale(1.05);
+}
+
+.no-data {
+    margin-top: 30px;
+    background: #fff0f0;
+    border: 2px dashed #8b0000;
+    padding: 15px;
+    font-size: 20px;
+    border-radius: 12px;
+}
+
+footer {
+    background: #111;
+    color: white;
+    padding: 30px 0;
+    margin-top: 40px;
+    text-align: center;
+}
+
+footer h2 {
+    margin-bottom: 10px;
+}
+
+.footer-links {
+    margin: 20px 0;
+}
+
+.footer-links a {
+    color: #ddd;
+    margin: 0 12px;
+    text-decoration: none;
+}
+
+.footer-links a:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+@media screen and (max-width: 600px) {
+    nav ul {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .donor-card {
+        padding: 15px;
+    }
+
+    button {
+        width: 100%;
+    }
+}
+
+.card-content {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    flex: 1;
+}
+
+.card-content button {
+    margin-top: auto;   
+}
+
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/landing">About</a></li>
+            <li><a href="/donor1">Register</a></li>
+            <li><a href="/listings">Donors</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="main-content">
+        <h1>❤️ All Registered Donors ❤️</h1>
+        
+        <div class="donors-container">
+            <% for(let x of alldata) { %>
+                <div class="donor-card">
+                    <div class="card-content">
+                        <h2><%= x.name %></h2>
+                        <h2>Age: <%= x.age %> <span class="info-badge">Years</span></h2>
+                        <h2>Gender: <%= x.gender %></h2>
+                        <h3>🩸 Blood Group: <%= x.bloodGroup %></h3>
+                        <h4>📞 Emergency: <%= x.ename %> - <%= x.ephone %></h4>
+                        <p>✅ Ready To Donate!</p>
+                        
+                        <div class="donation-types">
+                            <strong>💝 Donation Types:</strong>
+                            <div>
+                                <% if (x.blood) { %> <span>🩸 Blood</span> <% } %>
+                                <% if (x.plasma) { %> <span>💛 Plasma</span> <% } %>
+                                <% if (x.eye) { %> <span>👁️ Eyes</span> <% } %>
+                                <% if (x.wholeBody) { %> <span>🧬 Whole Body</span> <% } %>
+                                <% if (x.specificOrgans) { %> <span>💝 Organs</span> <% } %>
+                                <% if (x.specificTissues) { %> <span>🧪 Tissues</span> <% } %>
+                            </div>
+                        </div>
+                        
+                        <button >
+                            📧 Contact Donor
+                        </button>
+                    </div>
+                </div>
+               
+            <% } %>
+        </div>
+
+        <% if (alldata.length === 0) { %>
+            <div class="no-data">
+                <p>❤️ No donors registered yet. Be the first to make a difference!</p>
+            </div>
+        <% } %>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <h2>KhoonKaBadlaKhoon - Connecting Donors & Recipients</h2>
+            <p>Dedicated to advancing medical science through ethical body donation</p>
+            
+            <div class="footer-links">
+                <a href="/">Home</a>
+                <a href="/landing">About</a>
+                <a href="/donor1">Register</a>
+                <a href="/listings">Explore</a>
+                <a href="#privacy">Privacy Policy</a>
+                <a href="#terms">Terms</a>
+                <a href="#contact">Contact</a>
+            </div>
+            
+            <p>📧 mohitkumar74927492@gmail.com | 📞 9628519391</p>
+            <p>📍 GNIOT, Greater Noida</p>
+            <p>&copy; 2024 LIFELY. All rights reserved.</p>
+        </div>
+    </footer>
+
+  
+</body>
+</html>

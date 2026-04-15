@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KhoonKaBadlaKhoon - Save Lives Through Donation</title>
+    <style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+    line-height: 1.6;
+}
+
+
+button[type="submit"] {
+    background: linear-gradient(135deg, #c41e3a, #8b1538);
+    color: white;
+    border: none;
+    padding: 18px 50px;
+    font-size: 1.2em;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 20px rgba(196, 30, 58, 0.3);
+    margin-top: 20px;
+    width: 100%;
+}
+
+button[type="submit"]:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(196, 30, 58, 0.4);
+    background: linear-gradient(135deg, #d42e4a, #9b1f48);
+}
+
+button[type="submit"]:active {
+    transform: translateY(-1px);
+}
+
+form:not(:first-of-type) button {
+    background: linear-gradient(135deg, #6c757d, #495057);
+    padding: 15px 40px;
+    font-size: 1.1em;
+}
+
+form:not(:first-of-type) button:hover {
+    background: linear-gradient(135deg, #5a6268, #343a40);
+}
+
+form:last-of-type button {
+    background: linear-gradient(135deg, #17a2b8, #138496);
+}
+
+form:last-of-type button:hover {
+    background: linear-gradient(135deg, #138496, #0f6674);
+}
+
+
+.hero {
+    background-image: url('HERO_BACKGROUND_IMAGE_URL_HERE');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    text-align: center;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(135deg, rgba(196, 30, 58, 0.85), rgba(139, 21, 56, 0.85));
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    color: white;
+    padding: 20px;
+    max-width: 900px;
+}
+
+.hero h1 {
+    font-size: 4.5em;
+    margin-bottom: 20px;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);
+    animation: fadeInDown 1s ease;
+}
+
+.hero p {
+    font-size: 1.8em;
+    margin-bottom: 30px;
+    animation: fadeInUp 1s ease;
+}
+
+.hero-btn {
+    display: inline-block;
+    background: white;
+    color: #c41e3a;
+    padding: 18px 45px;
+    text-decoration: none;
+    border-radius: 50px;
+    font-size: 1.3em;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    animation: fadeInUp 1.2s ease;
+}
+
+.hero-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+}
+
+
+nav {
+    background: linear-gradient(135deg, #c41e3a, #8b1538);
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+nav li {
+    margin: 0 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1em;
+    transition: all 0.3s ease;
+    padding: 8px 15px;
+    border-radius: 5px;
+}
+
+nav a:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+
+section {
+    padding: 80px 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 3em;
+    color: #c41e3a;
+    margin-bottom: 50px;
+    position: relative;
+    padding-bottom: 20px;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 4px;
+    background: linear-gradient(90deg, #c41e3a, #8b1538);
+}
+
+
+.info-section {
+    background: linear-gradient(135deg, #fff5f5, #ffe0e0);
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    margin-top: 40px;
+}
+
+.info-card {
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(196, 30, 58, 0.15);
+    transition: all 0.3s ease;
+    border-left: 5px solid #c41e3a;
+}
+
+.info-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(196, 30, 58, 0.25);
+}
+
+.info-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 25px;
+}
+
+.info-card h3 {
+    color: #c41e3a;
+    font-size: 2em;
+    margin-bottom: 15px;
+}
+
+.info-card p {
+    font-size: 1.1em;
+    color: #555;
+    line-height: 1.8;
+}
+
+
+.gallery-section {
+    background: white;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    height: 350px;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1);
+}
+
+.gallery-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(196, 30, 58, 0.95), transparent);
+    color: white;
+    padding: 25px;
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+}
+
+.gallery-item:hover .gallery-overlay {
+    transform: translateY(0);
+}
+
+
+.eligibility-section {
+    background: linear-gradient(135deg, #ffe0e0, #fff5f5);
+}
+
+.eligibility-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.eligibility-card {
+    background: white;
+    padding: 35px;
+    text-align: center;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.eligibility-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 35px rgba(196, 30, 58, 0.2);
+}
+
+.eligibility-icon {
+    font-size: 4em;
+    margin-bottom: 20px;
+}
+
+.eligibility-card h3 {
+    color: #c41e3a;
+    font-size: 1.6em;
+    margin-bottom: 15px;
+}
+
+
+.services-section {
+    background: white;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    margin-top: 40px;
+}
+
+.service-card {
+    background: linear-gradient(135deg, #fff, #fff5f5);
+    padding: 40px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    border: 2px solid #ffe0e0;
+    transition: all 0.3s ease;
+}
+
+.service-card:hover {
+    border-color: #c41e3a;
+    transform: scale(1.05);
+    box-shadow: 0 12px 35px rgba(196, 30, 58, 0.2);
+}
+
+.service-icon {
+    font-size: 5em;
+    margin-bottom: 20px;
+    color: #c41e3a;
+}
+
+.service-card h3 {
+    color: #8b1538;
+    font-size: 1.8em;
+    margin-bottom: 15px;
+}
+
+.service-card p {
+    font-size: 1.1em;
+    color: #555;
+}
+
+
+.process-section {
+    background: linear-gradient(135deg, #8b1538, #c41e3a);
+    color: white;
+}
+
+.process-section .section-title {
+    color: white;
+}
+
+.process-section .section-title::after {
+    background: white;
+}
+
+.process-timeline {
+    position: relative;
+    max-width: 1000px;
+    margin: 60px auto 0;
+}
+
+.process-step {
+    display: flex;
+    align-items: center;
+    margin-bottom: 50px;
+    gap: 40px;
+}
+
+.process-step:nth-child(even) {
+    flex-direction: row-reverse;
+}
+
+.step-number {
+    min-width: 80px;
+    height: 80px;
+    background: white;
+    color: #c41e3a;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5em;
+    font-weight: bold;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.step-content {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 30px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+}
+
+.step-content h3 {
+    font-size: 2em;
+    margin-bottom: 15px;
+}
+
+
+.presence-section {
+    background: white;
+}
+
+.presence-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    margin-top: 40px;
+}
+
+.presence-map {
+    width: 100%;
+    height: 500px;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.presence-map img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.presence-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.stat-card {
+    background: linear-gradient(135deg, #c41e3a, #8b1538);
+    color: white;
+    padding: 40px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(196, 30, 58, 0.3);
+}
+
+.stat-number {
+    font-size: 4em;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.stat-label {
+    font-size: 1.3em;
+}
+
+.awards-section {
+    background: linear-gradient(135deg, #fff5f5, #ffe0e0);
+}
+
+.awards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    margin-top: 40px;
+}
+
+.award-card {
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.award-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 12px 35px rgba(196, 30, 58, 0.2);
+}
+
+.award-badge {
+    font-size: 6em;
+    margin-bottom: 20px;
+}
+
+.award-card h3 {
+    color: #c41e3a;
+    font-size: 1.8em;
+    margin-bottom: 15px;
+}
+
+.award-card p {
+    font-size: 1.1em;
+    color: #555;
+}
+
+
+footer {
+    background: linear-gradient(135deg, #2c1810, #1a0f0a);
+    color: white;
+    padding: 60px 20px 30px;
+    text-align: center;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin: 30px 0;
+}
+
+.footer-links a {
+    color: #ffcccb;
+    text-decoration: none;
+    font-size: 1.1em;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: white;
+}
+
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+@media (max-width: 768px) {
+    .hero h1 { font-size: 2.5em; }
+    .hero p { font-size: 1.2em; }
+    .section-title { font-size: 2em; }
+    .presence-content { grid-template-columns: 1fr; }
+    .process-step { flex-direction: column !important; text-align: center; }
+    nav ul { flex-direction: column; align-items: center; }
+    nav li { margin: 5px 0; }
+}
+
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <div class="hero-content">
+            <h1>LIFELY</h1>
+            <p>Every Drop Counts - Save Lives Through Donation</p>
+            <a href="/donor1" class="hero-btn">Start Your Journey</a>
+        </div>
+    </div>
+
+    <nav>
+        <ul>
+            <li><a href="#info">About Donation</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#eligibility">Who Can Donate</a></li>
+            <li><a href="#services">Our Services</a></li>
+            <li><a href="#process">Our Process</a></li>
+            <li><a href="#presence">Global Presence</a></li>
+            <li><a href="#awards">Awards</a></li>
+        </ul>
+    </nav>
+
+    <section id="info" class="info-section">
+        <h2 class="section-title">Understanding Blood & Plasma Donation</h2>
+        <div class="info-grid">
+            <div class="info-card">
+                <img src="BLOOD_DONATION_INFO_IMAGE_URL" alt="Blood Donation">
+                <h3>Blood Donation</h3>
+                <p>Blood donation is a voluntary procedure that can help save lives. Your single donation can save up to three lives. Blood is always needed for treatment of accident victims, cancer patients, and those undergoing surgery. The process is simple, safe, and takes about 10-15 minutes.</p>
+            </div>
+            <div class="info-card">
+                <img src="PLASMA_DONATION_INFO_IMAGE_URL" alt="Plasma Donation">
+                <h3>Plasma Donation</h3>
+                <p>Plasma is the liquid portion of blood that carries cells and proteins throughout the body. It's used to treat burn victims, trauma patients, and those with rare chronic conditions. Plasma donation takes slightly longer than whole blood donation but can be done more frequently.</p>
+            </div>
+            <div class="info-card">
+                <img src="DONATION_IMPACT_IMAGE_URL" alt="Impact of Donation">
+                <h3>Your Impact</h3>
+                <p>Regular blood and plasma donors are heroes in our communities. Every 2 seconds, someone needs blood. Your donation helps patients fighting cancer, undergoing surgery, or recovering from traumatic injuries. Join thousands of donors making a difference daily.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="gallery-section">
+        <h2 class="section-title">Our Gallery</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="GALLERY_IMAGE_1_URL" alt="Donation Drive">
+                <div class="gallery-overlay">
+                    <h3>Community Blood Drive</h3>
+                    <p>Making a difference together</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="GALLERY_IMAGE_2_URL" alt="Donor">
+                <div class="gallery-overlay">
+                    <h3>Happy Donors</h3>
+                    <p>Heroes saving lives</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="GALLERY_IMAGE_3_URL" alt="Medical Team">
+                <div class="gallery-overlay">
+                    <h3>Expert Medical Team</h3>
+                    <p>Professional care guaranteed</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="GALLERY_IMAGE_4_URL" alt="Donation Camp">
+                <div class="gallery-overlay">
+                    <h3>Mobile Donation Camps</h3>
+                    <p>Bringing healthcare to you</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="GALLERY_IMAGE_5_URL" alt="Success Story">
+                <div class="gallery-overlay">
+                    <h3>Success Stories</h3>
+                    <p>Lives transformed</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="GALLERY_IMAGE_6_URL" alt="Award Ceremony">
+                <div class="gallery-overlay">
+                    <h3>Recognition Events</h3>
+                    <p>Celebrating our heroes</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="eligibility" class="eligibility-section">
+        <h2 class="section-title">Who Can Donate?</h2>
+        <div class="eligibility-grid">
+            <div class="eligibility-card">
+                <div class="eligibility-icon">🎂</div>
+                <h3>Age 18-65</h3>
+                <p>Donors should be between 18 and 65 years of age for most donation types</p>
+            </div>
+            <div class="eligibility-card">
+                <div class="eligibility-icon">⚖️</div>
+                <h3>Weight 50kg+</h3>
+                <p>Minimum weight requirement of 50 kg for safe donation</p>
+            </div>
+            <div class="eligibility-card">
+                <div class="eligibility-icon">💪</div>
+                <h3>Good Health</h3>
+                <p>In generally good health without chronic conditions</p>
+            </div>
+            <div class="eligibility-card">
+                <div class="eligibility-icon">🩺</div>
+                <h3>Normal Vitals</h3>
+                <p>Hemoglobin, blood pressure, and temperature within normal ranges</p>
+            </div>
+            <div class="eligibility-card">
+                <div class="eligibility-icon">🚫</div>
+                <h3>No Recent Illness</h3>
+                <p>Free from infections, cold, or flu for at least 2 weeks</p>
+            </div>
+            <div class="eligibility-card">
+                <div class="eligibility-icon">💉</div>
+                <h3>No Recent Tattoos</h3>
+                <p>Wait 6 months after getting tattoos or piercings</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="services-section">
+        <h2 class="section-title">Our Comprehensive Services</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🩸</div>
+                <h3>Blood Donation</h3>
+                <p>Whole blood and component donation services with complete safety protocols</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">💛</div>
+                <h3>Plasma Donation</h3>
+                <p>Specialized plasma collection for critical medical treatments</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">💝</div>
+                <h3>Organ Donation</h3>
+                <p>Facilitating life-saving organ transplantation and coordination</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">👁️</div>
+                <h3>Eye Donation</h3>
+                <p>Gift of sight through corneal transplantation programs</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🧬</div>
+                <h3>Body Donation</h3>
+                <p>Supporting medical education and research advancement</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🤝</div>
+                <h3>Donor-Recipient Connection</h3>
+                <p>Seamless matching and connection platform for all donation types</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="process" class="process-section">
+        <h2 class="section-title">How We Handle the Process</h2>
+        <div class="process-timeline">
+            <div class="process-step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Registration</h3>
+                    <p>Simple online or in-person registration. Provide basic information and medical history. Our team guides you through every step.</p>
+                </div>
+            </div>
+            <div class="process-step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>Medical Screening</h3>
+                    <p>Comprehensive health checkup by certified medical professionals. We ensure donor safety and recipient compatibility through thorough testing.</p>
+                </div>
+            </div>
+            <div class="process-step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>Matching Process</h3>
+                    <p>Advanced algorithms match donors with recipients based on medical compatibility, urgency, and geographical location.</p>
+                </div>
+            </div>
+            <div class="process-step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h3>Donation Procedure</h3>
+                    <p>Safe, sterile, and comfortable donation process conducted by experienced medical staff in state-of-the-art facilities.</p>
+                </div>
+            </div>
+            <div class="process-step">
+                <div class="step-number">5</div>
+                <div class="step-content">
+                    <h3>Post-Donation Care</h3>
+                    <p>Comprehensive aftercare with refreshments, rest area, and medical monitoring. Follow-up support available 24/7.</p>
+                </div>
+            </div>
+            <div class="process-step">
+                <div class="step-number">6</div>
+                <div class="step-content">
+                    <h3>Recognition & Rewards</h3>
+                    <p>Track your impact, receive certificates, and earn recognition. Join our community of life-saving heroes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="presence" class="presence-section">
+        <h2 class="section-title">Our Global Presence</h2>
+        <div class="presence-content">
+            <div class="presence-map">
+                <img src="WORLD_MAP_IMAGE_URL" alt="Global Presence Map">
+            </div>
+            <div class="presence-stats">
+                <div class="stat-card">
+                    <div class="stat-number">20+</div>
+                    <div class="stat-label">STATES</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">Centers</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">2M+</div>
+                    <div class="stat-label">Donors</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">5M+</div>
+                    <div class="stat-label">Lives Saved</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="awards" class="awards-section">
+        <h2 class="section-title">Donor Recognition & Awards</h2>
+        <div class="awards-grid">
+            <div class="award-card">
+                <div class="award-badge">🥉</div>
+                <h3>Bronze Hero</h3>
+                <p>5-10 Donations</p>
+            </div>
+            <div class="award-card">
+                <div class="award-badge">🥈</div>
+                <h3>Silver Guardian</h3>
+                <p>11-25 Donations</p>
+            </div>
+            <div class="award-card">
+                <div class="award-badge">🥇</div>
+                <h3>Gold Champion</h3>
+                <p>26-50 Donations</p>
+            </div>
+            <div class="award-card">
+                <div class="award-badge">💎</div>
+                <h3>Diamond Legend</h3>
+                <p>51-100 Donations</p>
+            </div>
+            <div class="award-card">
+                <div class="award-badge">👑</div>
+                <h3>Platinum Hero</h3>
+                <p>100+ Donations</p>
+            </div>
+            <div class="award-card">
+                <div class="award-badge">⭐</div>
+                <h3>Hall of Fame</h3>
+                <p>Lifetime Achievement</p>
+            </div>
+        </div>
+    </section>
+    <div>
+    <center><h2>Hello user please tell us if you are a donor or a recipient</h2></center>   
+    <form action="/donor1" method="get" style="display: inline;">
+        <button type="submit">DONOR</button>
+    </form>&nbsp;&nbsp;&nbsp;
+    <form action="/recipient" method="get" style="display: inline;">
+        <button type="submit">RECIPIENT</button>&nbsp;&nbsp;&nbsp;</form>
+         <form action="/listing" method="get" style="display: inline;">
+        <button type="submit">Continue as guest</button>
+    </form> </div>
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <h2>LIFELY</h2>
+            <p>Connecting Donors & Recipients | Saving Lives Together</p>
+            <div class="footer-links">
+                <a href="#info">About</a>
+                <a href="#services">Services</a>
+                <a href="#process">Process</a>
+                <a href="#contact">Contact</a>
+                <a href="#privacy">Privacy Policy</a>
+                <a href="#terms">Terms of Service</a>
+            </div>
+            <p>📧 mohitkumar74927492@gmail.com | 📞 9628519391</p>
+            <p>📍 GNIOT, Greater Noida</p>
+            <p>&copy; 2024 LIFELY. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
+
+
+
+
